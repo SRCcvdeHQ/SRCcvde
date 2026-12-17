@@ -2,5 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "srccvde-site",
   "pages_build_output_dir": "dist",
-  "compatibility_date": "2026-10-11"
+  "compatibility_date": "2026-10-11",
+  // Public values only. With this file present, wrangler deploys treat it as the
+  // source of truth and overwrite plain-text variables set in the dashboard.
+  // INTAKE_GATEWAY_SECRET stays an encrypted Pages secret (secrets are kept).
+  "vars": {
+    "SUPABASE_URL": "https://pszxarjungpoqvbwoblf.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_cedTLNmaS7EyedW--HEQzw_tpDXQAsp"
+  }
 }
