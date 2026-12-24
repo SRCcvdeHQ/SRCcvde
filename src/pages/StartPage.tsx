@@ -109,7 +109,7 @@ export function StartPage() {
         website: get("website"),
       });
       setStatus(
-        result.duplicate ? "We already have this one — you're all set." : "",
+        result.duplicate ? "We already have this one. You're all set." : "",
       );
       setSent(true);
     } catch (err) {
@@ -138,7 +138,7 @@ export function StartPage() {
         eyebrow="Start a project"
         title="Tell us your"
         accent="idea."
-        copy="A few questions, about two minutes. It doesn't need to be polished — bring it in whatever shape it's in."
+        copy="A few questions, about two minutes. It doesn't need to be polished. Bring it in whatever shape it's in."
       />
       <section
         className="wrap g12 s-top"
@@ -168,7 +168,7 @@ export function StartPage() {
                 ],
                 [
                   "We build",
-                  "Websites in 3–5 days, web apps in 5–7 — with progress in your client workspace.",
+                  "Websites in 3–5 days, web apps in 5–7, with progress in your client workspace.",
                 ],
               ].map(([t, d], i) => (
                 <li key={t}>
@@ -184,10 +184,9 @@ export function StartPage() {
             </ol>
           </div>
           <div className="box">
-            <p className="t-mono m0 acc">Launch pricing</p>
+            <p className="t-mono m0 acc">Flat pricing</p>
             <p className="t-body m0 c-mute" style={{ fontSize: 16 }}>
-              Plans from $200 for our first 10 clients, until all 10 spots are
-              filled.
+              Plans from $200. Published, and the same for every client.
             </p>
           </div>
         </aside>
@@ -204,7 +203,7 @@ export function StartPage() {
                 style={{ fontSize: 20, maxWidth: 520 }}
               >
                 {status ||
-                  "Thank you. We'll reply in under 24 hours with next steps — and when you're ready, a clear scope and timeline."}
+                  "Thank you. We'll reply in under 24 hours with next steps. When you're ready, a clear scope and timeline."}
               </p>
               <div className="cta-row" style={{ marginTop: 8 }}>
                 <a className="btn t-mono" href="/">
