@@ -223,6 +223,17 @@ export function SiteFrame({
       <Header />
       <main id="main">{children}</main>
       {footer && <Footer />}
+      <MobileCta />
     </div>
+  );
+}
+
+function MobileCta() {
+  const path = useContext(RouteContext);
+  if (path === "/start") return null;
+  return (
+    <a className="mcta" href="/start">
+      Start a project <span aria-hidden="true">→</span>
+    </a>
   );
 }

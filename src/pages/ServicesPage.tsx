@@ -18,7 +18,7 @@ const services: Service[] = [
     name: "Websites",
     line: "Fast, custom-designed sites that make a first impression.",
     gets: [
-      "3–4 custom-designed pages — no templates",
+      "3–4 custom-designed pages, no templates",
       "Mobile-ready on every screen",
       "A contact form that lands in your inbox",
       "Ready in 3–5 days, depending on the project",
@@ -34,7 +34,7 @@ const services: Service[] = [
     name: "Web apps",
     line: "Tools your customers sign in to and use every day.",
     gets: [
-      "Customer accounts — sign up, log in, password reset",
+      "Customer accounts: sign up, log in, password reset",
       "A private account page for each customer",
       "An admin backend to manage customers, on Complete",
       "Ready in 5–7 days, depending on the project",
@@ -47,7 +47,7 @@ const services: Service[] = [
   {
     id: "pwas",
     name: "PWAs",
-    line: "Installable apps for phone and desktop — no app store needed.",
+    line: "Installable apps for phone and desktop. No app store needed.",
     gets: [
       "Installs straight from the browser to the home screen",
       "One app for iPhone, Android and desktop",
@@ -95,7 +95,7 @@ const services: Service[] = [
     line: "Internal tools that replace spreadsheets and busywork.",
     gets: [
       "Built around the way your team already works",
-      "Track jobs, inventory, schedules — whatever you run on",
+      "Track jobs, inventory, schedules, whatever you run on",
       "Admin controls for who sees what",
       "Scoped and quoted together",
     ],
@@ -124,7 +124,7 @@ export function ServicesPage() {
             style={{ fontSize: "clamp(20px, 2vw, 28px)" }}
           >
             No fixed menu. Every project starts with the problem and the people
-            involved — these are the shapes it usually takes.
+            involved. These are the shapes it usually takes.
           </p>
           <nav aria-label="Jump to a service" className="jump t-mono">
             {services.map((s) => (
@@ -218,7 +218,7 @@ export function ServicesPage() {
         >
           <p className="t-body m0 c-mute" style={{ maxWidth: 520 }}>
             Tell us the idea. We'll reply in under 24 hours and point you to the
-            right plan — launch pricing for our first 10 clients.
+            right plan. Flat, published prices, the same for everyone.
           </p>
           <a className="btn t-mono" href="/start">
             Start a project{" "}

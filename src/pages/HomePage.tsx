@@ -14,7 +14,7 @@ const services = [
   ],
   [
     "PWAs",
-    "Installable apps for phone and desktop — no app store needed.",
+    "Installable apps for phone and desktop. No app store needed.",
     "pwas",
   ],
   [
@@ -39,7 +39,7 @@ const steps = [
   ["Discover", "Define the goals and a responsible first version."],
   ["Design", "Shape the experience before changes get costly."],
   ["Build", "Stay as involved as you like."],
-  ["Launch", "Test, release — then stay on, or take the keys."],
+  ["Launch", "Test and release. Then keep us on, or take the keys."],
 ];
 
 const plans = [
@@ -51,7 +51,7 @@ const plans = [
       "3–4 pages, custom designed",
       "Mobile-ready on every screen",
       "Contact form",
-      "2 rounds of revisions to start — we're flexible",
+      "2 rounds of revisions to start (we're flexible)",
     ],
   ],
   [
@@ -60,7 +60,7 @@ const plans = [
     "Your site, plus a place for customers to sign in.",
     [
       "Everything in Launch",
-      "Customer accounts — sign up, log in, password reset",
+      "Customer accounts: sign up, log in, password reset",
       "A private account page per customer",
     ],
   ],
@@ -70,14 +70,14 @@ const plans = [
     "Get paid, and live on your customers' home screens.",
     [
       "Everything in Members",
-      "Billing with one payment provider — one-time or subscription",
+      "Billing with one payment provider, one-time or subscription",
       "Installable app (PWA) for phone and desktop",
     ],
   ],
   [
     "Complete",
     "$500",
-    "The whole thing — and the numbers behind it.",
+    "The whole thing, plus the numbers behind it.",
     [
       "Everything in Commerce",
       "Admin backend to manage customers",
@@ -114,7 +114,7 @@ const work: Work[] = [
     name: "Science By Hugs",
     kind: "Web platform",
     href: "https://sciencebyhugs.com",
-    copy: "The front door to a research ecosystem — one brand, with purpose-built platforms behind it.",
+    copy: "The front door to a research ecosystem: one brand, with purpose-built platforms behind it.",
     mark: "Research, connected.",
     tint: "#1d3f6b",
     wide: false,
@@ -123,7 +123,7 @@ const work: Work[] = [
     name: "Stone-Bruckner Group",
     kind: "Corporate site",
     href: "https://stonebrucknergroup.com",
-    copy: "A refined home for a family of companies — with a private portal for employees.",
+    copy: "A refined home for a family of companies, with a private portal for employees.",
     mark: "Built on legacy.",
     tint: "#5a1f2b",
     wide: false,
@@ -134,7 +134,7 @@ const work: Work[] = [
     name: "Nexus",
     kind: "Customer portal & storefront",
     href: "https://nexus.sciencebyhugs.com",
-    copy: "An app-like research storefront — searchable catalog, cart and customer accounts, on web and iOS.",
+    copy: "An app-like research storefront with a searchable catalog, cart and customer accounts, on web and iOS.",
     mark: "Research catalog.",
     tint: "#2c3d5a",
     wide: true,
@@ -158,11 +158,15 @@ const faqs = [
   ],
   [
     "Can I see progress while you build?",
-    "Yes. Every client gets a secure workspace where progress is visible as it happens — stay as involved as you like.",
+    "Yes. Every client gets a secure workspace where progress is visible as it happens. Stay as involved as you like.",
   ],
   [
     "What happens after launch?",
-    "Every plan includes 30 days of aftercare. After that, extend for 30 days ($100), 90 days ($270) or a full year ($960) — or take the keys.",
+    "Every plan includes 30 days of aftercare. After that, extend for 30 days ($100), 90 days ($270) or a full year ($960). Or take the keys.",
+  ],
+  [
+    "Why are your prices so low?",
+    "We run lean: no office lease, no sales team, no account managers. You pay for the build, not the overhead. The prices are flat, published right here, and the same for every client.",
   ],
   [
     "Who handles hosting?",
@@ -270,7 +274,7 @@ export function HomePage() {
               className="t-body m0 c-cream"
               style={{ fontSize: 20, maxWidth: 440 }}
             >
-              Custom websites, web apps, PWAs and digital tools — for people
+              Custom websites, web apps, PWAs and digital tools for people
               with an idea worth making real.
             </p>
             <div className="cta-row">
@@ -308,7 +312,7 @@ export function HomePage() {
           >
             Custom technology shouldn't feel like a black box. We{" "}
             <span className="mk">listen first</span>, explain clearly, and build
-            responsibly — the right first version, not the biggest one.
+            responsibly. The right first version, not the biggest one.
           </p>
         </div>
       </section>
@@ -399,19 +403,20 @@ export function HomePage() {
               className="stack"
               style={{ gridColumn: "9 / span 4", gap: 16 }}
             >
-              <p className="t-mono m0 acc">Launch pricing · First 10 clients</p>
+              <p className="t-mono m0 acc">Flat prices · Published · No surprises</p>
               <p className="t-body m0 c-mute">
-                Custom work at a fraction of agency rates — for our first 10
-                clients, until all 10 spots are filled. Every plan starts with a
-                clear scope, and every plan includes 30 days of aftercare.
+                Custom work at a fraction of agency rates. What you see is what
+                you pay: every plan starts with a clear scope and includes 30
+                days of aftercare.
               </p>
             </div>
           </div>
           <div className="price">
             {plans.map(([name, cost, line, items], i) => (
-              <div key={name}>
+              <div key={name} className={name === "Members" ? "rec" : undefined}>
                 <h3 className="t-mono m0 c-mute" style={{ fontWeight: 400 }}>
                   {String(i + 1).padStart(2, "0")} — {name}
+                  {name === "Members" && <span className="rec-tag">Recommended</span>}
                 </h3>
                 <p className="t-h2 m0">{cost}</p>
                 <p className="t-body m0" style={{ fontSize: 17 }}>
@@ -440,7 +445,7 @@ export function HomePage() {
               <h3 className="t-h3 m0">Custom</h3>
               <p className="t-body m0 c-mute" style={{ maxWidth: 560 }}>
                 Bigger than Complete? Portals, operations tools and anything
-                else — scoped and quoted together.
+                else, scoped and quoted together.
               </p>
             </div>
             <a className="btn t-mono" href="/start">
@@ -476,7 +481,7 @@ export function HomePage() {
                 <span style={{ whiteSpace: "nowrap" }}>on us.</span>
               </h3>
               <p className="t-body m0 c-mute">
-                Then keep us on — or take the keys. Longer plans cost less per
+                Then keep us on, or take the keys. Longer plans cost less per
                 month.
               </p>
             </div>
@@ -484,8 +489,8 @@ export function HomePage() {
               <div className="price p3">
                 {[
                   ["30 days", "$100", "$100 / month", false],
-                  ["90 days", "$270", "$90 / month — save 10%", true],
-                  ["1 year", "$960", "$80 / month — save 20%", true],
+                  ["90 days", "$270", "$90 / month · save 10%", true],
+                  ["1 year", "$960", "$80 / month · save 20%", true],
                 ].map(([t, c, m, save]) => (
                   <div key={t as string}>
                     <p className="t-mono m0 c-mute">{t}</p>
@@ -524,7 +529,7 @@ export function HomePage() {
             </h2>
             <p className="t-body m0 c-mute" style={{ maxWidth: 440 }}>
               Finished deliverables belong to you once the project is paid.
-              Ongoing support is there if you want it — never required.
+              Ongoing support is there if you want it. Never required.
             </p>
           </div>
         </div>
@@ -540,7 +545,7 @@ export function HomePage() {
             <li>Established companies</li>
           </ul>
           <p className="t-mono m0 c-mute2">
-            If it's lawful and buildable — we're listening.
+            If it's lawful and buildable, we're listening.
           </p>
         </div>
       </section>
@@ -600,7 +605,7 @@ export function HomePage() {
                 working with clients across the U.S.
               </p>
               <p className="t-body m0 c-mute">
-                Big-studio craft without the big-studio price — and a studio you
+                Big-studio craft without the big-studio price, from a team you
                 can actually reach.
               </p>
             </div>
