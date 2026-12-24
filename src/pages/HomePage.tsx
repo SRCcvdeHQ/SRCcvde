@@ -413,9 +413,10 @@ export function HomePage() {
           </div>
           <div className="price">
             {plans.map(([name, cost, line, items], i) => (
-              <div key={name}>
+              <div key={name} className={name === "Members" ? "rec" : undefined}>
                 <h3 className="t-mono m0 c-mute" style={{ fontWeight: 400 }}>
                   {String(i + 1).padStart(2, "0")} — {name}
+                  {name === "Members" && <span className="rec-tag">Recommended</span>}
                 </h3>
                 <p className="t-h2 m0">{cost}</p>
                 <p className="t-body m0" style={{ fontSize: 17 }}>
