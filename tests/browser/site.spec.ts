@@ -72,3 +72,18 @@ test("failed intake preserves the brief", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("Please retry later.");
   await expect(page.getByLabel("Your name")).toHaveValue("Test User");
 });
+test("sticky mobile button waits until the hero has scrolled away", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "only shown on phones");
+  await page.goto("/");
+  const sticky = page.locator("a.mcta");
+  await expect(page.locator(".hero .btn")).toBeVisible();
+  await expect(sticky).toBeHidden();
+  await page.locator("#pricing").scrollIntoViewIfNeeded();
+  await expect(sticky).toBeInViewport();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(sticky).toBeHidden();
+  await page.goto("/services");
+  await expect(sticky).toBeInViewport();
+});
