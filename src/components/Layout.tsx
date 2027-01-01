@@ -230,9 +230,20 @@ export function SiteFrame({
 
 function MobileCta() {
   const path = useContext(RouteContext);
+  // The home hero has its own button, so stay hidden until it scrolls away.
+  const [heroInView, setHeroInView] = useState(path === "/");
+  useEffect(() => {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setHeroInView(entry.isIntersecting),
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
   if (path === "/start") return null;
   return (
-    <a className="mcta" href="/start">
+    <a className={heroInView ? "mcta mcta-off" : "mcta"} href="/start">
       Start a project <span aria-hidden="true">→</span>
     </a>
   );

@@ -1628,6 +1628,13 @@ select.inp option {
   font-size: 16px;
   border-radius: 2px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.25s ease,
+    visibility 0.25s;
+}
+.mcta-off {
+  visibility: hidden;
+  transform: translateY(calc(100% + 40px));
 }
 @media (max-width: 600px) {
   .mcta {
