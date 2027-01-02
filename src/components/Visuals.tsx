@@ -1,22 +1,66 @@
-export function IdeaToReal() {
-  const blocks = Array.from({ length: 6 }, (_, i) => <span key={i} />);
+import { useState } from "react";
+
+const deck = [
+  {
+    id: "nexus",
+    name: "Nexus",
+    what: "A research storefront with customer accounts",
+    href: "https://nexus.sciencebyhugs.com",
+    img: "/work/nexus.jpg",
+    w: 1600,
+    h: 800,
+  },
+  {
+    id: "pearce",
+    name: "Benjamin Pearce",
+    what: "A filmmaker’s home for their films and channels",
+    href: "https://benjaminmpearce.github.io/benpearce-linktree/",
+    img: "/work/ben-pearce.jpg",
+    w: 1600,
+    h: 800,
+  },
+  {
+    id: "stone",
+    name: "Stone-Bruckner Group",
+    what: "A corporate site with a private employee portal",
+    href: "https://stonebrucknergroup.com",
+    img: "/work/stone-bruckner.jpg",
+    w: 960,
+    h: 1200,
+  },
+];
+
+/** Real client sites, stacked like prints on a desk. Pick one to bring it forward. */
+export function WorkDeck() {
+  // Back to front; the last id is the site on top.
+  const [order, setOrder] = useState(deck.map((d) => d.id));
+  const top = deck.find((d) => d.id === order[order.length - 1])!;
   return (
-    <figure className="fig fd" style={{ animationDelay: "1s" }}>
-      <div className="tk fig-frame" aria-hidden="true">
-        <div className="fig-in">
-          <div className="fig-layer idea">{blocks}</div>
-          <div className="fig-layer real">{blocks}</div>
-          <span className="scan" />
-        </div>
+    <div className="deck">
+      <div className="deck-pile" role="group" aria-label="Recent projects">
+        {deck.map((d) => (
+          <button
+            key={d.id}
+            type="button"
+            className={`deck-card deck-${d.id}`}
+            style={{ zIndex: order.indexOf(d.id) + 1 }}
+            aria-pressed={d.id === top.id}
+            aria-label={`Show ${d.name}`}
+            onClick={() =>
+              setOrder((o) => [...o.filter((id) => id !== d.id), d.id])
+            }
+          >
+            <img src={d.img} alt="" width={d.w} height={d.h} decoding="async" />
+          </button>
+        ))}
       </div>
-      <figcaption className="t-mono">
-        <span>Fig. 01</span>
+      <p className="deck-cap m0" aria-live="polite">
         <span>
-          <span className="la">Idea</span> <span aria-hidden="true">→</span>{" "}
-          <span className="lb acc">Real</span>
-        </span>
-      </figcaption>
-    </figure>
+          <strong>{top.name}.</strong> {top.what}.
+        </span>{" "}
+        <a href={top.href}>Visit the site</a>
+      </p>
+    </div>
   );
 }
 

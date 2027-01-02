@@ -87,3 +87,25 @@ test("sticky mobile button waits until the hero has scrolled away", async ({
   await page.goto("/services");
   await expect(sticky).toBeInViewport();
 });
+test("picking a project in the hero brings it forward with its own link", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".deck-cap")).toContainText("Stone-Bruckner");
+  await page.getByRole("button", { name: "Show Nexus" }).press("Enter");
+  await expect(page.locator(".deck-cap")).toContainText("Nexus");
+  await expect(page.locator(".deck-cap a")).toHaveAttribute(
+    "href",
+    "https://nexus.sciencebyhugs.com",
+  );
+});
+test("a pricing plan link opens the form with that plan picked", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start with Members" }).click();
+  await expect(page).toHaveURL(/\/start\?plan=members$/);
+  await expect(
+    page.getByRole("button", { name: "Members · $300" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});

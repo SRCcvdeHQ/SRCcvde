@@ -1,5 +1,5 @@
 import { SiteFrame, EMAIL } from "../components/Layout";
-import { IdeaToReal } from "../components/Visuals";
+import { WorkDeck } from "../components/Visuals";
 
 const services = [
   [
@@ -232,63 +232,25 @@ export function HomePage() {
   return (
     <SiteFrame>
       <section id="top" className="hero" aria-labelledby="hero-h">
-        <div className="wrap">
-          <div
-            className="t-mono fd hero-meta"
-            style={{ animationDelay: ".05s" }}
-          >
-            <span>Custom technology studio</span>
-            <span className="desk">Websites · Web apps · PWAs · Tools</span>
-            <span>Las Vegas, Nevada</span>
-          </div>
-          <div className="hero-grid">
-            <h1 id="hero-h" className="t-dis hero-h m0">
-              <span className="ln">
-                <span style={{ animationDelay: ".15s" }}>Because</span>
-              </span>
-              <span className="ln">
-                <span
-                  style={{
-                    animationDelay: ".3s",
-                    paddingLeft: "clamp(0px, 12vw, 190px)",
-                  }}
-                >
-                  you
-                </span>
-              </span>
-              <span className="ln">
-                <span style={{ animationDelay: ".45s" }}>
-                  <span className="serif acc" style={{ fontSize: "1.1em" }}>
-                    dreamt
-                  </span>
-                  <span className="caret acc">.</span>
-                </span>
-              </span>
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-h" className="hero-h m0">
+              Because you dreamt.
             </h1>
-            <IdeaToReal />
-          </div>
-        </div>
-        <div className="wrap hero-foot">
-          <div className="hero-intro fd" style={{ animationDelay: ".8s" }}>
-            <p
-              className="t-body m0 c-cream"
-              style={{ fontSize: 20, maxWidth: 440 }}
-            >
-              Custom websites, web apps, PWAs and digital tools for people
-              with an idea worth making real.
+            <p className="hero-sub m0">
+              We design and build custom websites, web apps and digital tools.
+              Flat prices from $200.
             </p>
             <div className="cta-row">
-              <a className="btn t-mono" href="/start">
-                Tell us your idea{" "}
-                <span className="ar" aria-hidden="true">
-                  →
-                </span>
+              <a className="btn btn-solid t-mono" href="/start">
+                Tell us your idea
               </a>
-              <a className="nv t-mono c-mute" href="#work">
+              <a className="hero-link" href="#work">
                 See the work
               </a>
             </div>
           </div>
+          <WorkDeck />
         </div>
       </section>
 
@@ -387,6 +349,43 @@ export function HomePage() {
         </div>
       </section>
 
+      <section id="work" className="s-dark" aria-labelledby="work-h">
+        <div className="wrap pad">
+          <div className="g12" style={{ alignItems: "end", paddingBottom: 56 }}>
+            <div className="sp6 stack">
+              <p className="t-mono m0 c-mute">§ 03 — Work</p>
+              <h2 id="work-h" className="t-h2 m0">
+                Selected <span>work.</span>
+              </h2>
+            </div>
+            <p
+              className="t-body m0 c-mute"
+              style={{ gridColumn: "10 / span 3" }}
+            >
+              Live, in the wild. More on the way.
+            </p>
+          </div>
+          <div className="g12" style={{ alignItems: "start" }}>
+            <Project p={work[0]} />
+            <Project p={work[1]} className="drop" />
+          </div>
+          <div
+            className="g12"
+            style={{
+              marginTop: "clamp(64px, 8vw, 120px)",
+              alignItems: "start",
+            }}
+          >
+            <Project p={work[2]} />
+            <Project
+              p={work[3]}
+              className="drop"
+              style={{ gridColumn: "6 / span 7" }}
+            />
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="s-dark s-top" aria-labelledby="price-h">
         <div className="wrap pad">
           <div
@@ -394,7 +393,7 @@ export function HomePage() {
             style={{ alignItems: "end", paddingBottom: 64, rowGap: 32 }}
           >
             <div className="sp6 stack">
-              <p className="t-mono m0 c-mute">§ 03 — Pricing</p>
+              <p className="t-mono m0 c-mute">§ 04 — Pricing</p>
               <h2 id="price-h" className="t-h2 m0">
                 Your dream, <span>not an agency invoice.</span>
               </h2>
@@ -403,7 +402,9 @@ export function HomePage() {
               className="stack"
               style={{ gridColumn: "9 / span 4", gap: 16 }}
             >
-              <p className="t-mono m0 acc">Flat prices · Published · No surprises</p>
+              <p className="t-mono m0 acc">
+                Flat prices · Published · No surprises
+              </p>
               <p className="t-body m0 c-mute">
                 Custom work at a fraction of agency rates. What you see is what
                 you pay: every plan starts with a clear scope and includes 30
@@ -413,10 +414,15 @@ export function HomePage() {
           </div>
           <div className="price">
             {plans.map(([name, cost, line, items], i) => (
-              <div key={name} className={name === "Members" ? "rec" : undefined}>
+              <div
+                key={name}
+                className={name === "Members" ? "rec" : undefined}
+              >
                 <h3 className="t-mono m0 c-mute" style={{ fontWeight: 400 }}>
                   {String(i + 1).padStart(2, "0")} — {name}
-                  {name === "Members" && <span className="rec-tag">Recommended</span>}
+                  {name === "Members" && (
+                    <span className="rec-tag">Recommended</span>
+                  )}
                 </h3>
                 <p className="t-h2 m0">{cost}</p>
                 <p className="t-body m0" style={{ fontSize: 17 }}>
@@ -427,7 +433,10 @@ export function HomePage() {
                     <li key={it}>{it}</li>
                   ))}
                 </ul>
-                <a className="nv t-mono p-start" href="/start">
+                <a
+                  className="btn t-mono p-start"
+                  href={`/start?plan=${name.toLowerCase()}`}
+                >
                   Start with {name} <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -547,43 +556,6 @@ export function HomePage() {
           <p className="t-mono m0 c-mute2">
             If it's lawful and buildable, we're listening.
           </p>
-        </div>
-      </section>
-
-      <section id="work" className="s-dark" aria-labelledby="work-h">
-        <div className="wrap pad">
-          <div className="g12" style={{ alignItems: "end", paddingBottom: 56 }}>
-            <div className="sp6 stack">
-              <p className="t-mono m0 c-mute">§ 04 — Work</p>
-              <h2 id="work-h" className="t-h2 m0">
-                Selected <span>work.</span>
-              </h2>
-            </div>
-            <p
-              className="t-body m0 c-mute"
-              style={{ gridColumn: "10 / span 3" }}
-            >
-              Live, in the wild. More on the way.
-            </p>
-          </div>
-          <div className="g12" style={{ alignItems: "start" }}>
-            <Project p={work[0]} />
-            <Project p={work[1]} className="drop" />
-          </div>
-          <div
-            className="g12"
-            style={{
-              marginTop: "clamp(64px, 8vw, 120px)",
-              alignItems: "start",
-            }}
-          >
-            <Project p={work[2]} />
-            <Project
-              p={work[3]}
-              className="drop"
-              style={{ gridColumn: "6 / span 7" }}
-            />
-          </div>
         </div>
       </section>
 

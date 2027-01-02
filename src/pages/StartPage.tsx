@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { submitProjectInquiry } from "../lib/inquiries";
 import { SiteFrame } from "../components/Layout";
@@ -74,6 +74,15 @@ export function StartPage() {
   const [error, setError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+
+  // Pricing links carry the chosen plan, e.g. /start?plan=members.
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("plan");
+    const match = plans.find(
+      ([label]) => label.split(" ")[0].toLowerCase() === want?.toLowerCase(),
+    );
+    if (match) setPlan(match[0]);
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
