@@ -8,8 +8,8 @@ export const CLIENT_LOGIN = "https://app.srccvde.com";
 const homeNav = [
   ["01", "Services", "#services"],
   ["02", "Process", "#process"],
-  ["03", "Pricing", "#pricing"],
-  ["04", "Work", "#work"],
+  ["03", "Work", "#work"],
+  ["04", "Pricing", "#pricing"],
   ["05", "About", "#about"],
   ["06", "FAQ", "#faq"],
 ] as const;
@@ -60,9 +60,9 @@ export function Header() {
         <Logo />
         <nav aria-label="Primary" className="nav desk t-mono">
           {isHome
-            ? homeNav.map(([n, label, href]) => (
+            ? homeNav.map(([, label, href]) => (
                 <a key={href} className="nv" href={href}>
-                  <span className="n">{n}</span> {label}
+                  {label}
                 </a>
               ))
             : pageNav.slice(0, 2).map(([, label, href]) => (

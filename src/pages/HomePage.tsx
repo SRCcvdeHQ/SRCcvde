@@ -1,5 +1,6 @@
 import { SiteFrame, EMAIL } from "../components/Layout";
-import { IdeaToReal } from "../components/Visuals";
+import { Curtain } from "../components/Curtain";
+import { WorkDeck } from "../components/Visuals";
 
 const services = [
   [
@@ -91,55 +92,56 @@ type Work = {
   kind: string;
   href: string;
   copy: string;
-  mark: string;
-  tint: string;
-  wide: boolean;
-  img?: string;
-  alt?: string;
+  shape: "wide" | "tall" | "third";
+  img: string;
+  alt: string;
 };
 
 const work: Work[] = [
+  {
+    name: "Stone-Bruckner Group",
+    kind: "Company site",
+    href: "https://stonebrucknergroup.com",
+    copy: "A family company’s site, built around a bridge that draws itself as the page opens.",
+    shape: "wide",
+    img: "/work/stone-bruckner.jpg",
+    alt: "Stone-Bruckner Group homepage: a gold stone bridge over dark water, with the line A family name, put to work.",
+  },
+  {
+    name: "Last Bite Standing",
+    kind: "iPhone app",
+    href: "https://apps.apple.com/us/app/last-bite-standing/id6831430666",
+    copy: "A card game that settles where to eat. Burn the options until one is left.",
+    shape: "tall",
+    img: "/work/last-bite-standing.jpg",
+    alt: "Last Bite Standing on an iPhone: nine restaurant cards dealt on a green card table.",
+  },
+  {
+    name: "Nexus",
+    kind: "Catalog & accounts",
+    href: "https://nexus.sciencebyhugs.com",
+    copy: "A research catalog with customer accounts and an animated product hero.",
+    shape: "third",
+    img: "/work/nexus.jpg",
+    alt: "Nexus sign-in page: the Science By Hugs research catalog beside a large blue vial.",
+  },
+  {
+    name: "Science By Hugs",
+    kind: "Brand site",
+    href: "https://sciencebyhugs.com",
+    copy: "One front door for a research store, an iPhone app and a clothing line.",
+    shape: "third",
+    img: "/work/science-by-hugs.jpg",
+    alt: "Science By Hugs homepage: three cards for nexus, pulse and gear.",
+  },
   {
     name: "Benjamin Pearce",
     kind: "Link hub",
     href: "https://benjaminmpearce.github.io/benpearce-linktree/",
     copy: "A cinematic home for a filmmaker’s films, channels and profiles.",
-    mark: "Director’s cut.",
-    tint: "#4a2f22",
-    wide: true,
+    shape: "third",
     img: "/work/ben-pearce.jpg",
     alt: "Benjamin Pearce link hub: his name and links above The Director's Cut showcase card.",
-  },
-  {
-    name: "Science By Hugs",
-    kind: "Web platform",
-    href: "https://sciencebyhugs.com",
-    copy: "The front door to a research ecosystem: one brand, with purpose-built platforms behind it.",
-    mark: "Research, connected.",
-    tint: "#1d3f6b",
-    wide: false,
-  },
-  {
-    name: "Stone-Bruckner Group",
-    kind: "Corporate site",
-    href: "https://stonebrucknergroup.com",
-    copy: "A refined home for a family of companies, with a private portal for employees.",
-    mark: "Built on legacy.",
-    tint: "#5a1f2b",
-    wide: false,
-    img: "/work/stone-bruckner.jpg",
-    alt: "Stone-Bruckner Group homepage on a phone: a gold SB monogram on deep burgundy, with the line Built on Legacy. Guided by Vision.",
-  },
-  {
-    name: "Nexus",
-    kind: "Customer portal & storefront",
-    href: "https://nexus.sciencebyhugs.com",
-    copy: "An app-like research storefront with a searchable catalog, cart and customer accounts, on web and iOS.",
-    mark: "Research catalog.",
-    tint: "#2c3d5a",
-    wide: true,
-    img: "/work/nexus.jpg",
-    alt: "Nexus storefront: the Research Catalog with product search, category filters and supply products.",
   },
 ];
 
@@ -174,6 +176,8 @@ const faqs = [
   ],
 ];
 
+const span = { wide: "sp7", tall: "sp5", third: "sp4" };
+
 function Project({
   p,
   className = "",
@@ -185,32 +189,14 @@ function Project({
 }) {
   return (
     <a
-      className={`proj rv ${p.wide ? "sp7" : "sp5"} ${className}`}
+      className={`proj rv ${span[p.shape]} ${className}`}
       href={p.href}
       style={style}
     >
-      <div className={`tk proj-frame ${p.wide ? "proj-wide" : "proj-tall"}`}>
-        {p.img ? (
-          <div className="shot-img">
-            <img
-              src={p.img}
-              alt={p.alt}
-              loading="lazy"
-              decoding="async"
-              width={p.wide ? 1600 : 960}
-              height={p.wide ? 800 : 1200}
-            />
-          </div>
-        ) : (
-          <div
-            className="shot"
-            style={{ "--tint": p.tint } as React.CSSProperties}
-            aria-hidden="true"
-          >
-            <span className="t-mono c-mute">{p.kind}</span>
-            <span className="big">{p.mark}</span>
-          </div>
-        )}
+      <div className={`tk proj-frame proj-${p.shape}`}>
+        <div className="shot-img">
+          <img src={p.img} alt={p.alt} loading="lazy" decoding="async" />
+        </div>
       </div>
       <div className="proj-meta">
         <span className="t-h3">{p.name}</span>
@@ -232,63 +218,26 @@ export function HomePage() {
   return (
     <SiteFrame>
       <section id="top" className="hero" aria-labelledby="hero-h">
-        <div className="wrap">
-          <div
-            className="t-mono fd hero-meta"
-            style={{ animationDelay: ".05s" }}
-          >
-            <span>Custom technology studio</span>
-            <span className="desk">Websites · Web apps · PWAs · Tools</span>
-            <span>Las Vegas, Nevada</span>
-          </div>
-          <div className="hero-grid">
-            <h1 id="hero-h" className="t-dis hero-h m0">
-              <span className="ln">
-                <span style={{ animationDelay: ".15s" }}>Because</span>
-              </span>
-              <span className="ln">
-                <span
-                  style={{
-                    animationDelay: ".3s",
-                    paddingLeft: "clamp(0px, 12vw, 190px)",
-                  }}
-                >
-                  you
-                </span>
-              </span>
-              <span className="ln">
-                <span style={{ animationDelay: ".45s" }}>
-                  <span className="serif acc" style={{ fontSize: "1.1em" }}>
-                    dreamt
-                  </span>
-                  <span className="caret acc">.</span>
-                </span>
-              </span>
+        <Curtain />
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-h" className="hero-h m0">
+              Because you dreamt.
             </h1>
-            <IdeaToReal />
-          </div>
-        </div>
-        <div className="wrap hero-foot">
-          <div className="hero-intro fd" style={{ animationDelay: ".8s" }}>
-            <p
-              className="t-body m0 c-cream"
-              style={{ fontSize: 20, maxWidth: 440 }}
-            >
-              Custom websites, web apps, PWAs and digital tools for people
-              with an idea worth making real.
+            <p className="hero-sub m0">
+              We design and build custom websites, web apps and digital tools.
+              Flat prices from $200.
             </p>
             <div className="cta-row">
-              <a className="btn t-mono" href="/start">
-                Tell us your idea{" "}
-                <span className="ar" aria-hidden="true">
-                  →
-                </span>
+              <a className="btn btn-solid t-mono" href="/start">
+                Tell us your idea
               </a>
-              <a className="nv t-mono c-mute" href="#work">
+              <a className="hero-link" href="#work">
                 See the work
               </a>
             </div>
           </div>
+          <WorkDeck />
         </div>
       </section>
 
@@ -387,6 +336,40 @@ export function HomePage() {
         </div>
       </section>
 
+      <section id="work" className="s-dark" aria-labelledby="work-h">
+        <div className="wrap pad">
+          <div className="g12" style={{ alignItems: "end", paddingBottom: 56 }}>
+            <div className="sp6 stack">
+              <p className="t-mono m0 c-mute">§ 03 — Work</p>
+              <h2 id="work-h" className="t-h2 m0">
+                Selected <span>work.</span>
+              </h2>
+            </div>
+            <p
+              className="t-body m0 c-mute"
+              style={{ gridColumn: "10 / span 3" }}
+            >
+              Live, in the wild. More on the way.
+            </p>
+          </div>
+          <div className="g12" style={{ alignItems: "start" }}>
+            <Project p={work[0]} />
+            <Project p={work[1]} className="drop" />
+          </div>
+          <div
+            className="g12"
+            style={{
+              marginTop: "clamp(64px, 8vw, 120px)",
+              alignItems: "start",
+            }}
+          >
+            {work.slice(2).map((p) => (
+              <Project key={p.name} p={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="s-dark s-top" aria-labelledby="price-h">
         <div className="wrap pad">
           <div
@@ -394,7 +377,7 @@ export function HomePage() {
             style={{ alignItems: "end", paddingBottom: 64, rowGap: 32 }}
           >
             <div className="sp6 stack">
-              <p className="t-mono m0 c-mute">§ 03 — Pricing</p>
+              <p className="t-mono m0 c-mute">§ 04 — Pricing</p>
               <h2 id="price-h" className="t-h2 m0">
                 Your dream, <span>not an agency invoice.</span>
               </h2>
@@ -403,7 +386,9 @@ export function HomePage() {
               className="stack"
               style={{ gridColumn: "9 / span 4", gap: 16 }}
             >
-              <p className="t-mono m0 acc">Flat prices · Published · No surprises</p>
+              <p className="t-mono m0 acc">
+                Flat prices · Published · No surprises
+              </p>
               <p className="t-body m0 c-mute">
                 Custom work at a fraction of agency rates. What you see is what
                 you pay: every plan starts with a clear scope and includes 30
@@ -413,10 +398,15 @@ export function HomePage() {
           </div>
           <div className="price">
             {plans.map(([name, cost, line, items], i) => (
-              <div key={name} className={name === "Members" ? "rec" : undefined}>
+              <div
+                key={name}
+                className={name === "Members" ? "rec" : undefined}
+              >
                 <h3 className="t-mono m0 c-mute" style={{ fontWeight: 400 }}>
                   {String(i + 1).padStart(2, "0")} — {name}
-                  {name === "Members" && <span className="rec-tag">Recommended</span>}
+                  {name === "Members" && (
+                    <span className="rec-tag">Recommended</span>
+                  )}
                 </h3>
                 <p className="t-h2 m0">{cost}</p>
                 <p className="t-body m0" style={{ fontSize: 17 }}>
@@ -427,7 +417,10 @@ export function HomePage() {
                     <li key={it}>{it}</li>
                   ))}
                 </ul>
-                <a className="nv t-mono p-start" href="/start">
+                <a
+                  className="btn t-mono p-start"
+                  href={`/start?plan=${name.toLowerCase()}`}
+                >
                   Start with {name} <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -547,43 +540,6 @@ export function HomePage() {
           <p className="t-mono m0 c-mute2">
             If it's lawful and buildable, we're listening.
           </p>
-        </div>
-      </section>
-
-      <section id="work" className="s-dark" aria-labelledby="work-h">
-        <div className="wrap pad">
-          <div className="g12" style={{ alignItems: "end", paddingBottom: 56 }}>
-            <div className="sp6 stack">
-              <p className="t-mono m0 c-mute">§ 04 — Work</p>
-              <h2 id="work-h" className="t-h2 m0">
-                Selected <span>work.</span>
-              </h2>
-            </div>
-            <p
-              className="t-body m0 c-mute"
-              style={{ gridColumn: "10 / span 3" }}
-            >
-              Live, in the wild. More on the way.
-            </p>
-          </div>
-          <div className="g12" style={{ alignItems: "start" }}>
-            <Project p={work[0]} />
-            <Project p={work[1]} className="drop" />
-          </div>
-          <div
-            className="g12"
-            style={{
-              marginTop: "clamp(64px, 8vw, 120px)",
-              alignItems: "start",
-            }}
-          >
-            <Project p={work[2]} />
-            <Project
-              p={work[3]}
-              className="drop"
-              style={{ gridColumn: "6 / span 7" }}
-            />
-          </div>
         </div>
       </section>
 

@@ -1,22 +1,68 @@
-export function IdeaToReal() {
-  const blocks = Array.from({ length: 6 }, (_, i) => <span key={i} />);
+import { useState } from "react";
+
+const deck = [
+  {
+    id: "nexus",
+    name: "Nexus",
+    what: "A research catalog with customer accounts",
+    href: "https://nexus.sciencebyhugs.com",
+    img: "/work/nexus.jpg",
+    w: 1280,
+    h: 800,
+  },
+  {
+    id: "stone",
+    name: "Stone-Bruckner Group",
+    what: "A family company’s site, built around a bridge that draws itself",
+    href: "https://stonebrucknergroup.com",
+    img: "/work/stone-bruckner.jpg",
+    w: 1280,
+    h: 800,
+  },
+  {
+    id: "bite",
+    name: "Last Bite Standing",
+    what: "An iPhone card game that settles where to eat",
+    href: "https://apps.apple.com/us/app/last-bite-standing/id6831430666",
+    img: "/work/last-bite-standing.jpg",
+    w: 720,
+    h: 1240,
+  },
+];
+
+/** Real projects, stacked like prints on a desk. Pick one to bring it forward. */
+export function WorkDeck() {
+  // Back to front; the last id is the project on top.
+  const [order, setOrder] = useState(deck.map((d) => d.id));
+  const top = deck.find((d) => d.id === order[order.length - 1])!;
   return (
-    <figure className="fig fd" style={{ animationDelay: "1s" }}>
-      <div className="tk fig-frame" aria-hidden="true">
-        <div className="fig-in">
-          <div className="fig-layer idea">{blocks}</div>
-          <div className="fig-layer real">{blocks}</div>
-          <span className="scan" />
-        </div>
+    <div className="deck">
+      <div className="deck-pile" role="group" aria-label="Recent projects">
+        {deck.map((d) => (
+          <button
+            key={d.id}
+            type="button"
+            className={`deck-card deck-${d.id}`}
+            style={{ zIndex: order.indexOf(d.id) + 1 }}
+            aria-pressed={d.id === top.id}
+            aria-label={`Show ${d.name}`}
+            onClick={() =>
+              setOrder((o) => [...o.filter((id) => id !== d.id), d.id])
+            }
+          >
+            <img src={d.img} alt="" width={d.w} height={d.h} decoding="async" />
+          </button>
+        ))}
       </div>
-      <figcaption className="t-mono">
-        <span>Fig. 01</span>
+      <p className="deck-cap m0" aria-live="polite">
         <span>
-          <span className="la">Idea</span> <span aria-hidden="true">→</span>{" "}
-          <span className="lb acc">Real</span>
-        </span>
-      </figcaption>
-    </figure>
+          <strong>{top.name}.</strong> {top.what}.
+        </span>{" "}
+        <a href={top.href}>
+          {top.id === "bite" ? "Get the app" : "Visit the site"}
+        </a>
+      </p>
+    </div>
   );
 }
 
