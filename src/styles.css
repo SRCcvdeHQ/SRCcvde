@@ -453,9 +453,25 @@ img {
   gap: 28px;
 }
 
-/* hero: flat forest, real client work, nothing decorative */
+/* hero: an emerald stage curtain behind real work */
 .hero {
-  background: var(--forest);
+  position: relative;
+  isolation: isolate;
+  /* still folds, shown when the moving cloth can't run */
+  background: repeating-linear-gradient(
+    90deg,
+    #06251b 0,
+    #135a40 38px,
+    #0b3b2a 62px,
+    #06251b 84px
+  );
+}
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }
 .hero-grid {
   display: grid;
@@ -494,7 +510,7 @@ img {
 }
 .deck-pile {
   position: relative;
-  aspect-ratio: 7 / 4.9;
+  aspect-ratio: 7 / 5.5;
 }
 .deck-card {
   position: absolute;
@@ -502,7 +518,7 @@ img {
   border: 0;
   background: none;
   cursor: pointer;
-  box-shadow: 0 18px 40px -12px rgba(4, 18, 12, 0.6);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   animation: deal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
@@ -514,21 +530,24 @@ img {
 .deck-card[aria-pressed="false"]:hover {
   transform: translateY(-8px);
 }
-.deck-pearce {
+.deck-stone {
+  top: 0;
   right: 0;
-  bottom: 0;
-  width: 80%;
+  width: 82%;
   animation-delay: 0.12s;
 }
 .deck-nexus {
-  top: 0;
-  right: 5%;
-  width: 78%;
+  right: 6%;
+  bottom: 0;
+  width: 66%;
 }
-.deck-stone {
-  top: 12%;
+.deck-bite {
+  top: 16%;
   left: 0;
-  width: 41%;
+  width: 33%;
+  overflow: hidden;
+  border: 5px solid #0b0b0a;
+  border-radius: 26px;
   animation-delay: 0.24s;
 }
 .deck-cap {
@@ -764,55 +783,20 @@ img {
   gap: 16px;
 }
 .proj-frame {
+  position: relative;
   color: var(--dim);
   padding: 14px;
 }
-.proj-wide {
-  aspect-ratio: 2 / 1;
+.proj-wide,
+.proj-third {
+  aspect-ratio: 8 / 5;
 }
 .proj-tall {
-  aspect-ratio: 4 / 5;
-}
-.shot {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: var(--black);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(18px, 3vw, 32px);
-  position: relative;
-  transition: background 0.6s;
-}
-.shot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 80% 70% at 75% 25%,
-    var(--tint, #1e4d39),
-    transparent 70%
-  );
-  opacity: 0.7;
-  transition:
-    opacity 0.6s,
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.shot > * {
-  position: relative;
-}
-.shot .big {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: clamp(36px, 4.4vw, 64px);
-  line-height: 0.96;
-  letter-spacing: -0.045em;
-  color: var(--ink);
+  aspect-ratio: 3 / 5;
 }
 .shot-img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 14px;
   overflow: hidden;
   background: var(--black);
 }
@@ -826,10 +810,6 @@ img {
 }
 .proj:hover .shot-img img {
   transform: scale(1.035);
-}
-.proj:hover .shot::before {
-  opacity: 1;
-  transform: scale(1.06);
 }
 .proj:hover .t-h3 {
   color: var(--g);

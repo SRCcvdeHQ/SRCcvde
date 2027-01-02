@@ -4,35 +4,35 @@ const deck = [
   {
     id: "nexus",
     name: "Nexus",
-    what: "A research storefront with customer accounts",
+    what: "A research catalog with customer accounts",
     href: "https://nexus.sciencebyhugs.com",
     img: "/work/nexus.jpg",
-    w: 1600,
-    h: 800,
-  },
-  {
-    id: "pearce",
-    name: "Benjamin Pearce",
-    what: "A filmmaker’s home for their films and channels",
-    href: "https://benjaminmpearce.github.io/benpearce-linktree/",
-    img: "/work/ben-pearce.jpg",
-    w: 1600,
+    w: 1280,
     h: 800,
   },
   {
     id: "stone",
     name: "Stone-Bruckner Group",
-    what: "A corporate site with a private employee portal",
+    what: "A family company’s site, built around a bridge that draws itself",
     href: "https://stonebrucknergroup.com",
     img: "/work/stone-bruckner.jpg",
-    w: 960,
-    h: 1200,
+    w: 1280,
+    h: 800,
+  },
+  {
+    id: "bite",
+    name: "Last Bite Standing",
+    what: "An iPhone card game that settles where to eat",
+    href: "https://apps.apple.com/us/app/last-bite-standing/id6831430666",
+    img: "/work/last-bite-standing.jpg",
+    w: 720,
+    h: 1240,
   },
 ];
 
-/** Real client sites, stacked like prints on a desk. Pick one to bring it forward. */
+/** Real projects, stacked like prints on a desk. Pick one to bring it forward. */
 export function WorkDeck() {
-  // Back to front; the last id is the site on top.
+  // Back to front; the last id is the project on top.
   const [order, setOrder] = useState(deck.map((d) => d.id));
   const top = deck.find((d) => d.id === order[order.length - 1])!;
   return (
@@ -58,7 +58,9 @@ export function WorkDeck() {
         <span>
           <strong>{top.name}.</strong> {top.what}.
         </span>{" "}
-        <a href={top.href}>Visit the site</a>
+        <a href={top.href}>
+          {top.id === "bite" ? "Get the app" : "Visit the site"}
+        </a>
       </p>
     </div>
   );

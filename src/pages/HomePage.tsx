@@ -1,4 +1,5 @@
 import { SiteFrame, EMAIL } from "../components/Layout";
+import { Curtain } from "../components/Curtain";
 import { WorkDeck } from "../components/Visuals";
 
 const services = [
@@ -91,55 +92,56 @@ type Work = {
   kind: string;
   href: string;
   copy: string;
-  mark: string;
-  tint: string;
-  wide: boolean;
-  img?: string;
-  alt?: string;
+  shape: "wide" | "tall" | "third";
+  img: string;
+  alt: string;
 };
 
 const work: Work[] = [
+  {
+    name: "Stone-Bruckner Group",
+    kind: "Company site",
+    href: "https://stonebrucknergroup.com",
+    copy: "A family company’s site, built around a bridge that draws itself as the page opens.",
+    shape: "wide",
+    img: "/work/stone-bruckner.jpg",
+    alt: "Stone-Bruckner Group homepage: a gold stone bridge over dark water, with the line A family name, put to work.",
+  },
+  {
+    name: "Last Bite Standing",
+    kind: "iPhone app",
+    href: "https://apps.apple.com/us/app/last-bite-standing/id6831430666",
+    copy: "A card game that settles where to eat. Burn the options until one is left.",
+    shape: "tall",
+    img: "/work/last-bite-standing.jpg",
+    alt: "Last Bite Standing on an iPhone: nine restaurant cards dealt on a green card table.",
+  },
+  {
+    name: "Nexus",
+    kind: "Catalog & accounts",
+    href: "https://nexus.sciencebyhugs.com",
+    copy: "A research catalog with customer accounts and an animated product hero.",
+    shape: "third",
+    img: "/work/nexus.jpg",
+    alt: "Nexus sign-in page: the Science By Hugs research catalog beside a large blue vial.",
+  },
+  {
+    name: "Science By Hugs",
+    kind: "Brand site",
+    href: "https://sciencebyhugs.com",
+    copy: "One front door for a research store, an iPhone app and a clothing line.",
+    shape: "third",
+    img: "/work/science-by-hugs.jpg",
+    alt: "Science By Hugs homepage: three cards for nexus, pulse and gear.",
+  },
   {
     name: "Benjamin Pearce",
     kind: "Link hub",
     href: "https://benjaminmpearce.github.io/benpearce-linktree/",
     copy: "A cinematic home for a filmmaker’s films, channels and profiles.",
-    mark: "Director’s cut.",
-    tint: "#4a2f22",
-    wide: true,
+    shape: "third",
     img: "/work/ben-pearce.jpg",
     alt: "Benjamin Pearce link hub: his name and links above The Director's Cut showcase card.",
-  },
-  {
-    name: "Science By Hugs",
-    kind: "Web platform",
-    href: "https://sciencebyhugs.com",
-    copy: "The front door to a research ecosystem: one brand, with purpose-built platforms behind it.",
-    mark: "Research, connected.",
-    tint: "#1d3f6b",
-    wide: false,
-  },
-  {
-    name: "Stone-Bruckner Group",
-    kind: "Corporate site",
-    href: "https://stonebrucknergroup.com",
-    copy: "A refined home for a family of companies, with a private portal for employees.",
-    mark: "Built on legacy.",
-    tint: "#5a1f2b",
-    wide: false,
-    img: "/work/stone-bruckner.jpg",
-    alt: "Stone-Bruckner Group homepage on a phone: a gold SB monogram on deep burgundy, with the line Built on Legacy. Guided by Vision.",
-  },
-  {
-    name: "Nexus",
-    kind: "Customer portal & storefront",
-    href: "https://nexus.sciencebyhugs.com",
-    copy: "An app-like research storefront with a searchable catalog, cart and customer accounts, on web and iOS.",
-    mark: "Research catalog.",
-    tint: "#2c3d5a",
-    wide: true,
-    img: "/work/nexus.jpg",
-    alt: "Nexus storefront: the Research Catalog with product search, category filters and supply products.",
   },
 ];
 
@@ -174,6 +176,8 @@ const faqs = [
   ],
 ];
 
+const span = { wide: "sp7", tall: "sp5", third: "sp4" };
+
 function Project({
   p,
   className = "",
@@ -185,32 +189,14 @@ function Project({
 }) {
   return (
     <a
-      className={`proj rv ${p.wide ? "sp7" : "sp5"} ${className}`}
+      className={`proj rv ${span[p.shape]} ${className}`}
       href={p.href}
       style={style}
     >
-      <div className={`tk proj-frame ${p.wide ? "proj-wide" : "proj-tall"}`}>
-        {p.img ? (
-          <div className="shot-img">
-            <img
-              src={p.img}
-              alt={p.alt}
-              loading="lazy"
-              decoding="async"
-              width={p.wide ? 1600 : 960}
-              height={p.wide ? 800 : 1200}
-            />
-          </div>
-        ) : (
-          <div
-            className="shot"
-            style={{ "--tint": p.tint } as React.CSSProperties}
-            aria-hidden="true"
-          >
-            <span className="t-mono c-mute">{p.kind}</span>
-            <span className="big">{p.mark}</span>
-          </div>
-        )}
+      <div className={`tk proj-frame proj-${p.shape}`}>
+        <div className="shot-img">
+          <img src={p.img} alt={p.alt} loading="lazy" decoding="async" />
+        </div>
       </div>
       <div className="proj-meta">
         <span className="t-h3">{p.name}</span>
@@ -232,6 +218,7 @@ export function HomePage() {
   return (
     <SiteFrame>
       <section id="top" className="hero" aria-labelledby="hero-h">
+        <Curtain />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <h1 id="hero-h" className="hero-h m0">
@@ -376,12 +363,9 @@ export function HomePage() {
               alignItems: "start",
             }}
           >
-            <Project p={work[2]} />
-            <Project
-              p={work[3]}
-              className="drop"
-              style={{ gridColumn: "6 / span 7" }}
-            />
+            {work.slice(2).map((p) => (
+              <Project key={p.name} p={p} />
+            ))}
           </div>
         </div>
       </section>

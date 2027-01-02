@@ -91,7 +91,7 @@ test("picking a project in the hero brings it forward with its own link", async 
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".deck-cap")).toContainText("Stone-Bruckner");
+  await expect(page.locator(".deck-cap")).toContainText("Last Bite Standing");
   await page.getByRole("button", { name: "Show Nexus" }).press("Enter");
   await expect(page.locator(".deck-cap")).toContainText("Nexus");
   await expect(page.locator(".deck-cap a")).toHaveAttribute(
